@@ -10,6 +10,8 @@ If you're into technical iOS-related writeups, I would recommend you take a read
 * [Part 2: A9 & A11 support](https://alfiecg.uk/2025/07/16/Trigon.html)
 * [Part 3: A12+ support](https://alfiecg.uk/2026/10/17/Trigon.html)
 
+Note: arm64 devices are not currently supported on iOS 16, only arm64e devices (A12+) are.
+
 # arm64e
 arm64e support requires several hardcoded values, which should be put into [unique_offsets.h](Trigon/Exploit/unique_offsets.h). The majority can be found very easily, with some being structure offsets findable in [Dopamine](https://github.com/opa334/Dopamine/blob/2.x/BaseBin/libjailbreak/src/info.c) source code, and others being findable through running [XPF](https://github.com/opa334/XPF). However, there are three offsets we cannot find prior to exploitation, and I will explain how to find them now.
 
