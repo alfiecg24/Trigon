@@ -4,7 +4,11 @@ Trigon is a deterministic kernel exploit and PPL bypass based on CVE-2023-32434.
 
 Trigon exploits an integer overflow in the VM layer of XNU. The vulnerability allows us to build an arbitrary physical address mapping primitive. This gives us read/write primitives to _almost_ any physical address, but the subsequent exploit strategy varies between different devices and versions.
 
-The full writeup can be found [here](https://alfiecg.uk/2025/03/01/Trigon.html). If you're into technical iOS-related writeups, I would recommend you take a read! I have tried to make it as understandable as possible so that those who are not iOS researchers can follow it too.
+If you're into technical iOS-related writeups, I would recommend you take a read of the Trigon series! I have tried to make it as understandable as possible so that those who are not iOS researchers can follow it too.
+
+* [Part 1: A10 support](https://alfiecg.uk/2025/03/01/Trigon.html)
+* [Part 2: A9 & A11 support](https://alfiecg.uk/2025/07/16/Trigon.html)
+* [Part 3: A12+ support](https://alfiecg.uk/2026/10/17/Trigon.html)
 
 # arm64e
 arm64e support requires several hardcoded values, which should be put into [unique_offsets.h](Trigon/Exploit/unique_offsets.h). The majority can be found very easily, with some being structure offsets findable in [Dopamine](https://github.com/opa334/Dopamine/blob/2.x/BaseBin/libjailbreak/src/info.c) source code, and others being findable through running [XPF](https://github.com/opa334/XPF). However, there are three offsets we cannot find prior to exploitation, and I will explain how to find them now.
